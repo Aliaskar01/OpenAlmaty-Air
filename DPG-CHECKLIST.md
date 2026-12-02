@@ -56,8 +56,6 @@ The project is owned and maintained by the OpenAlmaty Air team. The copyright ho
 | Document | Purpose |
 |---|---|
 | [README.md](../README.md) | Overview, quick start, data sources, license |
-| [docs/USER_GUIDE.md](USER_GUIDE.md) | How to use the tool |
-| [docs/ARCHITECTURE.md](ARCHITECTURE.md) | How the code and data fit together |
 | [CONTRIBUTING.md](../CONTRIBUTING.md) | How to contribute code, cities, and translations |
 | [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) | Community standards |
 | [docs/ROADMAP.md](ROADMAP.md) | Milestones and planned work |
