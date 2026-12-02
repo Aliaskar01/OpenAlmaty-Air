@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Open air quality data and school activity guidance for five Kazakhstan cities. English, Russian and Kazakh.">
+  <meta name="theme-color" content="#087f72">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://air-quality-api.open-meteo.com; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>OpenAlmaty Air · Air quality for school days</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#dashboard" data-i18n="skip">Skip to dashboard</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="brand" aria-label="OpenAlmaty Air">
+        <svg class="brand-icon" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="currentColor"/><path d="M9 16h19a4 4 0 1 0-4-4M9 22h24M9 28h13a4 4 0 1 1-4 4" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round"/></svg>
+        <span><strong>OpenAlmaty <span class="brand-air">Air</span></strong><small data-i18n="brandNote">OPEN DATA. INFORMED SCHOOL DAYS.</small></span>
+      </a>
+      <nav class="header-nav" aria-label="Main"><a href="#dashboard" data-i18n="dashboard">Dashboard</a><a href="#learn" data-i18n="learn">Understand the air</a></nav>
+      <div class="languages" role="group" aria-label="Language" id="languages">
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+        <button type="button" data-lang="kk" lang="kk" aria-label="Қазақша" aria-pressed="false">KK</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy"><p class="eyebrow" data-i18n="eyebrow">KAZAKHSTAN · SCHOOL AIR QUALITY ADVISOR</p><h1 data-i18n="heroTitle">A clearer view.&#10;A healthier school day.</h1><p class="hero-description" data-i18n="heroText">Understand the air around you and plan outdoor school activities with greater care.</p></div>
+        <svg class="mountains" viewBox="0 0 580 280" aria-hidden="true"><circle cx="425" cy="69" r="38" fill="#d6e8b0"/><path d="m0 245 150-160 87 90 90-132 253 237H0Z" fill="#bad9cf"/><path d="m150 85 28 29-23-6-20 13-9-10Zm177-42 51 48-29-11-15 12-24-16-15 14Z" fill="#fff"/><path d="m0 275 115-100 90 80 98-99 130 95 67-66 80 67v28H0Z" fill="#81b9a7"/><path d="M0 280c115-87 199-50 275-23s190-31 305-15v38Z" fill="#3f8a77"/><path d="M365 280v-54h47v54m-40-54v-12h33v12m-25 16h6m10 0h6m-22 13h6m10 0h6" fill="none" stroke="#f2faf5" stroke-width="4"/><path d="m44 260 14-32 14 32m-14-14v34m420-20 14-32 14 32m-14-14v34m35-8 11-26 11 26m-11-12v20" stroke="#246f60" stroke-width="5" fill="none"/></svg>
+      </div>
+    </section>
+    <div class="container main-content">
+      <section class="control-bar" aria-label="City and data controls">
+        <div class="city-field"><label for="city" data-i18n="city">Choose your city</label><select id="city" name="city"></select></div>
+        <p class="location-note" id="coordinates"></p>
+        <button class="refresh-button" type="button" id="refresh"><span aria-hidden="true">↻</span><span data-i18n="refresh">Refresh data</span></button>
+      </section>
+      <section id="dashboard" class="dashboard" aria-labelledby="overview-title" tabindex="-1">
+        <div class="section-heading"><div><h2 id="overview-title" data-i18n="overview">Your air quality overview</h2><p data-i18n="overviewNote">City-level context for everyday decisions</p></div><span class="city-pill" id="selected-city"></span></div>
+        <p class="notice" id="notice" role="status" hidden></p>
+        <p class="sr-only" id="result-announcement" role="status" aria-live="polite"></p>
+        <div id="results" aria-busy="true">
+          <div class="dashboard-grid">
+            <article class="card aqi-card" id="aqi-card" data-category="unknown">
+              <div class="card-top"><p class="eyebrow" data-i18n="indexLabel">US AIR QUALITY INDEX</p><span class="badge" data-i18n="modelBadge">Model estimate</span></div>
+              <div class="index-row"><span class="aqi-value" id="aqi-value">—</span><div class="category-block"><span class="status-symbol" aria-hidden="true" id="status-symbol">?</span><h3 id="category">Loading air quality…</h3><p id="aqi-city"></p></div></div>
+              <div class="aqi-spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="spectrum-labels" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300</span><span>500+</span></div>
+              <p class="source-caption" data-i18n="modelIndex">AQI from Open-Meteo / CAMS</p><p class="muted" data-i18n="indexNote">Provider-calculated US AQI across pollutants. This is a model estimate, not a local station reading.</p>
+            </article>
+            <article class="card advisor-card" aria-labelledby="advice-title">
+              <div class="advisor-heading"><span class="school-icon" aria-hidden="true">⌂</span><div><p class="eyebrow" data-i18n="schoolLabel">FOR YOUR SCHOOL</p><p data-i18n="schoolTitle">Plan the next outdoor activity</p></div></div>
+              <h3 id="advice-title"></h3><p id="advice-body"></p><p class="advice-basis" data-i18n="adviceBasis">Guidance uses the model AQI shown here.</p><p class="indoor-note" data-i18n="indoorNote">For indoor activity, consider indoor air quality and particle filtration too.</p>
+            </article>
+          </div>
+          <div class="metrics-grid">
+            <article class="card metric"><p class="metric-label" data-i18n="pmTitle">PM2.5 concentration</p><div class="metric-value"><strong id="pm-value">—</strong><span>µg/m³</span></div><p id="pm-source" class="source-caption"></p><p id="pm-time" class="muted"></p><p class="muted" data-i18n="pmNote">Latest available value; not a daily average.</p></article>
+            <article class="card metric"><p class="metric-label" data-i18n="modelTime">Model valid time</p><strong class="time-value" id="model-time">—</strong><p id="model-delivery" class="source-caption"></p><p class="muted" id="model-age"></p></article>
+            <article class="card metric"><p class="metric-label" data-i18n="freshnessTitle">Data freshness</p><strong class="freshness-value" id="freshness">—</strong><p class="muted" data-i18n="freshnessNote">Guidance expires after 3 hours. Times are shown in Kazakhstan time (UTC+5).</p></article>
+          </div>
+          <details class="station-details"><summary data-i18n="observation">Station context</summary><p id="station-detail"></p><div id="station-licenses"></div><p data-i18n="stationOnly">An individual PM2.5 observation cannot establish a valid AQI.</p></details>
+        </div>
+        <p class="disclaimer"><span aria-hidden="true">ⓘ</span><span data-i18n="disclaimer">For information only. Not medical advice or an official school closure decision. Follow local authorities and individual care plans.</span></p>
+      </section>
+      <section class="card legend" aria-labelledby="legend-title"><div class="section-heading"><div><h2 id="legend-title" data-i18n="legendTitle">Read the AQI scale</h2><p data-i18n="legendNote">Higher values mean greater health concern.</p></div></div><div class="legend-grid" id="legend"></div></section>
+      <section class="education-grid" id="learn">
+        <article class="education-card"><p class="eyebrow" data-i18n="learnTag">UNDERSTAND THE AIR</p><h2 data-i18n="learnTitle">Small particles. A big reason to pay attention.</h2><p data-i18n="learnText"></p><a href="https://www.airnow.gov/sites/default/files/2018-09/air-quality-and-outdoor-activity-guidance-2014.pdf" data-i18n="references">Reference guidance</a></article>
+        <article class="card sdg-card"><h2 data-i18n="sdgTitle">Open data, shared progress</h2><p data-i18n="sdgText"></p><ul class="sdg-list"><li><span class="sdg-number sdg3">3</span><span data-i18n="sdg3"></span></li><li><span class="sdg-number sdg11">11</span><span data-i18n="sdg11"></span></li><li><span class="sdg-number sdg13">13</span><span data-i18n="sdg13"></span></li></ul></article>
+      </section>
+      <section class="methodology"><details open><summary data-i18n="methodologyTitle">Sources &amp; methodology</summary><p data-i18n="methodologyText"></p><p data-i18n="limitationsText"></p><p><span data-i18n="attribution"></span> <a href="https://openaq.org/">OpenAQ</a> · <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo</a> · <a href="https://ads.atmosphere.copernicus.eu/datasets/cams-global-atmospheric-composition-forecasts">CAMS global</a> · <a href="https://confluence.ecmwf.int/display/CKB/CAMS+European+air+quality+forecasts">CAMS ENSEMBLE</a></p><p data-i18n="licenseText"></p></details><details><summary data-i18n="privacyTitle">Your city. Your choice. Your privacy.</summary><p data-i18n="privacyText"></p></details></section>
+    </div>
+  </main>
+  <footer class="container footer"><span class="footer-brand">OpenAlmaty Air</span><p data-i18n="footerNote"></p><a id="repository-link" hidden data-i18n="sourceCode">Source code</a></footer>
+  <noscript><p class="container notice">JavaScript is required to retrieve data. / Для получения данных нужен JavaScript. / Деректерді алу үшін JavaScript қажет.</p></noscript>
+</body>
+</html>

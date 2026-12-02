@@ -1,0 +1,15 @@
+{
+  "name": "openalmaty-air",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Open environmental data and school activity guidance for Kazakhstan",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test",
+    "lint": "node scripts/lint.mjs",
+    "build": "node scripts/build.mjs",
+    "data:update": "node scripts/fetch-air-quality.mjs"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-02T04:37:31.630Z",
+  "records": [
+    {
+      "cityId": "almaty",
+      "source": "open-meteo",
+      "kind": "model",
+      "pm25": 37.1,
+      "unit": "µg/m³",
+      "aqi": 116,
+      "timestamp": "2026-12-02T04:00:00.000Z",
+      "methodology": "open-meteo-us-aqi",
+      "attribution": "Open-Meteo / CAMS"
+    },
+    {
+      "cityId": "astana",
+      "source": "open-meteo",
+      "kind": "model",
+      "pm25": 28.1,
+      "unit": "µg/m³",
+      "aqi": 57,
+      "timestamp": "2026-12-02T04:00:00.000Z",
+      "methodology": "open-meteo-us-aqi",
+      "attribution": "Open-Meteo / CAMS"
+    },
+    {
+      "cityId": "shymkent",
+      "source": "open-meteo",
+      "kind": "model",
+      "pm25": 17.6,
+      "unit": "µg/m³",
+      "aqi": 100,
+      "timestamp": "2026-12-02T04:00:00.000Z",
+      "methodology": "open-meteo-us-aqi",
+      "attribution": "Open-Meteo / CAMS"
+    },
+    {
+      "cityId": "karaganda",
+      "source": "open-meteo",
+      "kind": "model",
+      "pm25": 23.2,
+      "unit": "µg/m³",
+      "aqi": 62,
+      "timestamp": "2026-12-02T04:00:00.000Z",
+      "methodology": "open-meteo-us-aqi",
+      "attribution": "Open-Meteo / CAMS"
+    },
+    {
+      "cityId": "oskemen",
+      "source": "open-meteo",
+      "kind": "model",
+      "pm25": 11.9,
+      "unit": "µg/m³",
+      "aqi": 51,
+      "timestamp": "2026-12-02T04:00:00.000Z",
+      "methodology": "open-meteo-us-aqi",
+      "attribution": "Open-Meteo / CAMS"
+    }
+  ],
+  "statuses": {
+    "almaty": {
+      "openaq": "no-key",
+      "model": "available"
+    },
+    "astana": {
+      "openaq": "no-key",
+      "model": "available"
+    },
+    "shymkent": {
+      "openaq": "no-key",
+      "model": "available"
+    },
+    "karaganda": {
+      "openaq": "no-key",
+      "model": "available"
+    },
+    "oskemen": {
+      "openaq": "no-key",
+      "model": "available"
+    }
+  }
+}
