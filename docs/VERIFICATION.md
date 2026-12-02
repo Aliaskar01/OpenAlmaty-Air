@@ -16,6 +16,7 @@ Performed by Codex on 2026-12-02. No human/student testing is implied.
 | Live snapshot generation | Five real Open-Meteo model records; all five OpenAQ statuses were no-key |
 | Coordinates | Five city centres verified using live Open-Meteo Geocoding results |
 | Local serving | Application served at /OpenAlmaty-Air/ with relative assets |
+| Built artifact in browser | dist/ served on port 4174 under /OpenAlmaty-Air/: HTTP 200, live AQI loaded, no failed resource responses |
 
 The initial snapshot was retrieved at 2026-12-02 09:37:31 Kazakhstan time (04:37:31 UTC). Its model valid time was 09:00 Kazakhstan time. These are historical verification details, not a promise that the committed values remain current. The UI rechecks freshness at runtime.
 
